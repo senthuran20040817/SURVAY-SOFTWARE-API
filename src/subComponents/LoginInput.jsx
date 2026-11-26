@@ -1,8 +1,10 @@
 function LoginInput({name, type}) {
     return (
-        <div className="mb-3">
-            <p className="text-gray-600 mb-1">{name}</p>
-            <input type={type} className="not-italic w-full h-10 border-gray-200 rounded-sm p-2 border-2 focus:border-blue-300 focus:outline-0" />
+        <div>
+            <fieldset className="group border-2 rounded-lg border-gray-300 mb-2 px-3 pb-2 focus-within:border-blue-400">
+                <legend className="px-1 text-sm group-focus-within:text-blue-400">{name}</legend>
+                <input type={type} className="w-full py-1 outline-none not-italic p-2 " />
+            </fieldset>
         </div>
     )
 }

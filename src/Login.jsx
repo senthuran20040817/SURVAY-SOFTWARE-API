@@ -8,11 +8,11 @@ function Login() {
                     <h1 className="font-medium not-italic text-3xl text-blue-400 mb-5">Login to survey</h1>
                     
                 <LoginInput 
-                    name="email"
+                    name="Email"
                     type="email"
                 />
                 <LoginInput 
-                    name="password"
+                    name="Password"
                     type="password"
                 />
                 </div>
