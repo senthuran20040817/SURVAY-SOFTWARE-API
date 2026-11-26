@@ -1,12 +1,26 @@
+import LoginInput from "./subComponents/LoginInput";
+
 function Login() {
     return (
-        <section className="h-screen flex items-center justify-center">
-            <div className="h-5/8 w-4/15 bg-amber-600 border border-amber-300 rounded-xl shadow-xl p-3">
-                <h1 className="font-bold text-3xl text-amber-400">Login</h1>
-                <div className="">
-                    <p>email</p>
-                    <input type="email" className="w-full h-10 bg-amber-50 rounded-sm" />
+        <section className="h-screen flex items-center justify-center italic">
+            <div className="h-5/8 w-4/15 rounded-xl shadow-xl p-3 flex flex-col border border-blue-200">
+                <div>
+                    <h1 className="font-medium not-italic text-3xl text-blue-400 mb-5">Login to survey</h1>
+                    
+                <LoginInput 
+                    name="email"
+                    type="email"
+                />
+                <LoginInput 
+                    name="password"
+                    type="password"
+                />
                 </div>
+                <div className="grow flex justify-end flex-col gap-2">
+                    <p className="text-center text-gray-600">Don't have an account? <span className="text-blue-400 not-italic "><a href="">Register</a></span></p>
+                    <button className="w-full not-italic bg-blue-400 h-10 rounded-md font-bold text-white hover:bg-blue-500 cursor-pointer active:bg-blue-600">login</button>
+                </div>
+                
             </div>
         </section>
     )
