@@ -1,8 +1,10 @@
 import { useState, useEffect } from "react";
 import DetailsRow from "./subComponents/DetailsRow"
+import AddSurvey from "./subComponents/AddSurvey";
 
 function Home() {
     const [surveys, setSurveys] = useState([]);
+    const [addSurvey, setAddSurvey] = useState(false);
 
     useEffect(() => {
         async function getAllSurveys() {
@@ -19,15 +21,9 @@ function Home() {
             } catch (err) {
                 console.error("Failed to load surveys:", err);
             }
-
         }
-
-
-
         getAllSurveys();
     }, [])
-
-
 
     return (
         <section className="h-screen w-full flex flex-col">
@@ -45,7 +41,7 @@ function Home() {
                     <input type="text" className="w-full h-full outline-none flex items-center p-3 pb-3.5 text-lg text-blue-800" />
                     <button className="cursor-pointer"><i class="fa-solid fa-magnifying-glass text-blue-500"></i></button>
                 </div>
-                <div className="h-2/3 border border-blue-200 select-none active:bg-blue-300 group active:text-blue-50 hover:shadow cursor-pointer bg-blue-50 w-30  rounded-4xl flex items-center justify-center pb-2">
+                <div onClick={() => setAddSurvey(true)} className="h-2/3 border border-blue-200 select-none active:bg-blue-300 group active:text-blue-50 hover:shadow cursor-pointer bg-blue-50 w-30  rounded-4xl flex items-center justify-center pb-2">
                     <button className="text-4xl cursor-pointer group-active:text-blue-50 text-blue-400">+</button>
                 </div>
             </div>
@@ -96,29 +92,9 @@ function Home() {
 
             </div>
 
-
-
-
-
-
-
-
-
-
-
-            {/* <div className="w-full flex h-full">
-                <div className="bg-blue-900 w-1/5 p-5 border-r border-gray-200 flex flex-col gap-10">
-                    <div className="w-full flex justify-center">
-                        <img className="border" src="src\assets\logo-light.svg" alt="" />
-                    </div>
-                    <div className="flex flex-col gap-1">
-                        
-                        
-                    </div>
-                    
-                </div>
-                <div className="w-4/5"></div>
-            </div> */}
+            {
+                addSurvey && <AddSurvey setAddSurvey={setAddSurvey} />
+            }
         </section>
     )
 }
