@@ -1,7 +1,7 @@
 import { useState } from "react";
 import LoginInput from "./subComponents/LoginInput";
 
-function Login({ setAuthenticate }) {
+function Login({ setAuthenticate, setIsUser }) {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
@@ -23,6 +23,7 @@ function Login({ setAuthenticate }) {
             const data = await response.text();
             if(response.ok){
                 setError("Successful Login");
+                setIsUser(true);
             }else{
                 setError(data);
             }
