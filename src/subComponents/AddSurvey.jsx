@@ -56,21 +56,20 @@ function AddSurvey({ setAddSurvey }) {
                             </div>
                             <div className="">
                                 <label htmlFor="" className="text-blue-500 font-medium">Questions -- {mainQuestions.length}</label>
-                                <div className="h-80 border border-blue-400 rounded-md bg-blue-50  p-2 overflow-y-auto scrollbar-none">
+                                <div className="h-70 border border-blue-400 rounded-md bg-blue-50  p-2 overflow-y-auto scrollbar-none">
                                     <div className="flex flex-col gap-1">
                                         {
                                             mainQuestions.map((qstn, index) =>
-                                                // <div className="border border-blue-300 h-10 m-1 bg-blue-200 flex justify-center items-center font-bold text-blue-800 rounded-md">{index + 1}</div>
                                                 <p className="text-blue-400 border border-blue-200 px-3 py-1 rounded-md bg-blue-100">{String(index + 1).padStart(2, "0")}{". "}{qstn.question}</p>
-
                                             )
                                         }
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div className="grow flex items-end">
-                            <button className="py-2 w-full bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-blue-50 font-medium rounded-md cursor-pointer">Add Survey</button>
+                        <div className="grow flex justify-end items-center flex-col gap-1">
+                            <p className={`${mainQuestions.length > 0 ? "hidden" : "block"} italic text-red-600 text-sm`}>Add minimum 1 question to create this survay</p>
+                            <button className="py-2 w-full bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-blue-50 font-medium rounded-md cursor-pointer">Create Survey</button>
                         </div>
                     </div>
                     <div className="flex flex-col border p-2 border-blue-200 bg-blue-50 rounded-md h-full w-2/3">
