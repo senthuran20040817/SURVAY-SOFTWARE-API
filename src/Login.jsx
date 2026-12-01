@@ -23,7 +23,8 @@ function Login({ setAuthenticate, setIsUser }) {
             const data = await response.text();
             if(response.ok){
                 setError("Successful Login");
-                setIsUser(true);
+                const userDetail = await getName();
+                setIsUser(userDetail);
             }else{
                 setError(data);
             }
@@ -31,6 +32,16 @@ function Login({ setAuthenticate, setIsUser }) {
             setError("Fill every field to login");
         }
     }
+
+    async function getName() {
+        const response = await fetch("https://api.freeprojectapi.com/api/Survey/getAllUsers");
+        const data = await response.json();
+        console.log(data);
+        
+        const userDetail = data.find((obj) => obj.emailId===email);
+        return userDetail;
+    }
+    
     
     return (
         <section className="h-screen flex items-center justify-center italic">

@@ -2,26 +2,28 @@ import { useState, useEffect } from "react";
 import DetailsRow from "./subComponents/DetailsRow"
 import AddSurvey from "./subComponents/AddSurvey";
 
-function Home() {
+function Home({ user }) {
     const [surveys, setSurveys] = useState([]);
     const [addSurvey, setAddSurvey] = useState(false);
 
-    useEffect(() => {
-        async function getAllSurveys() {
-            try {
-                const response = await fetch("https://api.freeprojectapi.com/api/Survey/GetAllSurveys", {
-                    method: "GET",
-                    headers: {
-                        "Accept": "application/json, text/plain, */*"
-                    },
-                    redirect: "follow"
-                })
-                const data = await response.json();
-                setSurveys(data.data);
-            } catch (err) {
-                console.error("Failed to load surveys:", err);
-            }
+    async function getAllSurveys() {
+        try {
+            const response = await fetch("https://api.freeprojectapi.com/api/Survey/GetAllSurveys", {
+                method: "GET",
+                headers: {
+                    "Accept": "application/json, text/plain, */*"
+                },
+                redirect: "follow"
+            })
+            const data = await response.json();
+            setSurveys(data.data);
+        } catch (err) {
+            console.error("Failed to load surveys:", err);
         }
+    }
+
+    useEffect(() => {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         getAllSurveys();
     }, [])
 
@@ -30,7 +32,7 @@ function Home() {
             <div className="shrink-0 h-15 bg-blue-50 flex justify-between items-center px-3 border-b border-blue-200">
                 <img className="w-40" src="src\assets\logo-light.svg" alt="" />
                 <div className="h-full flex items-center gap-4">
-                    <p className="font-medium text-md text-blue-950">Senthuran (user)</p>
+                    <p className="font-medium text-md text-blue-950">{user?.fullName}</p>
                     <div className="rounded-4xl h-12 w-12 object-cover overflow-hidden">
                         <img className="w-full h-full object-cover" src="src\assets\profile-img.png" alt="" />
                     </div>
@@ -68,24 +70,21 @@ function Home() {
                     <div className="w-1/11 h-full flex items-center justify-center">
                         <p>active</p>
                     </div>
-                    <div className="w-1/11 h-full flex items-center justify-center">
-                        <p>edit</p>
-                    </div>
                 </div>
                 <div className="flex-1 min-h-0 font-mono flex flex-col  py-1 overflow-y-auto scrollbar-none">
                     {
                         surveys.map((survey, index) =>
-                            (
-                                <DetailsRow
-                                    no={index+1}
-                                    serveyId={survey.surveyId}
-                                    name={survey.surveyTitle}
-                                    userId={survey.userId}
-                                    createTime={survey.createdOn}
-                                    endTime={survey.endDate}
-                                    isActive={survey.active}
-                                />
-                            )
+                        (
+                            <DetailsRow
+                                no={index + 1}
+                                surveyId={survey.surveyId}
+                                name={survey.surveyTitle}
+                                userId={survey.userId}
+                                createTime={survey.createdOn}
+                                endTime={survey.endDate}
+                                isActive={survey.isActive} 
+                            />
+                        )
                         )
                     }
                 </div>
@@ -93,7 +92,7 @@ function Home() {
             </div>
 
             {
-                addSurvey && <AddSurvey setAddSurvey={setAddSurvey} />
+                addSurvey && <AddSurvey setAddSurvey={setAddSurvey} surveys={surveys} user={user} getAllSurveys={getAllSurveys} />
             }
         </section>
     )

@@ -5,11 +5,12 @@ import { useState } from "react"
 
 function App() {
   const [authenticate, setAuthenticate] = useState(true);
-  const [isUser, setIsUser] = useState(false);
+  const [isUser, setIsUser] = useState(null);
+
   return (
     <>
       {authenticate === true ? (
-        !isUser ? <Login setAuthenticate={setAuthenticate} setIsUser={setIsUser} /> : <Home />
+        isUser===null ? <Login setAuthenticate={setAuthenticate} setIsUser={setIsUser} /> : <Home user={isUser} />
       ) : (
         <Register setAuthenticate={setAuthenticate} />
       )}
