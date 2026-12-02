@@ -34,7 +34,8 @@ function Home({ user }) {
                 <div className="h-full flex items-center gap-4">
                     <p className="font-medium text-md text-blue-950">{user?.fullName}</p>
                     <div className="rounded-4xl h-12 w-12 object-cover overflow-hidden">
-                        <img className="w-full h-full object-cover" src="src\assets\profile-img.png" alt="" />
+                        <p className="flex items-center justify-center bg-blue-600 text-white object-cover h-full w-full font-bold text-xl pb-1">{user?.fullName.slice(0,1).toUpperCase()}</p>
+                        {/* <img className="w-full h-full object-cover" src="src\assets\profile-img.png" alt="" /> */}
                     </div>
                 </div>
             </div>
@@ -73,10 +74,10 @@ function Home({ user }) {
                 </div>
                 <div className="flex-1 min-h-0 font-mono flex flex-col  py-1 overflow-y-auto scrollbar-none">
                     {
-                        surveys.map((survey, index) =>
+                        [...surveys].reverse().map((survey, index) =>
                         (
                             <DetailsRow
-                                no={index + 1}
+                                no={String(surveys.length - index).padStart(2,"0")}
                                 surveyId={survey.surveyId}
                                 name={survey.surveyTitle}
                                 userId={survey.userId}
