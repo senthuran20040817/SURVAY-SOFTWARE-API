@@ -1,10 +1,12 @@
 import { useState, useEffect } from "react";
 import DetailsRow from "./subComponents/DetailsRow"
 import AddSurvey from "./subComponents/AddSurvey";
+import UpdateProfile from "./subComponents/UpdateProfile";
 
 function Home({ user }) {
     const [surveys, setSurveys] = useState([]);
     const [addSurvey, setAddSurvey] = useState(false);
+    const [updateProfile, setUpdateProfile] = useState(false);
 
     async function getAllSurveys() {
         try {
@@ -33,10 +35,10 @@ function Home({ user }) {
                 <img className="w-40" src="src\assets\logo-light.svg" alt="" />
                 <div className="h-full flex items-center gap-4">
                     <p className="font-medium text-md text-blue-950">{user?.fullName}</p>
-                    <div className="rounded-4xl h-12 w-12 object-cover overflow-hidden">
-                        <p className="flex items-center justify-center bg-blue-600 text-white object-cover h-full w-full font-bold text-xl pb-1">{user?.fullName.slice(0,1).toUpperCase()}</p>
+                    <button onClick={() => setUpdateProfile(true)}  className="hover:bg-blue-600 active:bg-blue-700 bg-blue-500 cursor-pointer rounded-4xl h-12 w-12 object-cover overflow-hidden">
+                        <p className="flex items-center justify-center  text-white object-cover h-full w-full font-bold text-xl pb-1">{user?.fullName.slice(0,1).toUpperCase()}</p>
                         {/* <img className="w-full h-full object-cover" src="src\assets\profile-img.png" alt="" /> */}
-                    </div>
+                    </button>
                 </div>
             </div>
             <div className="shrink-0  h-15 flex justify-between items-center px-3 ">
@@ -49,7 +51,7 @@ function Home({ user }) {
                 </div>
             </div>
             <div className="grow min-h-0 border-blue-50 rounded-md  m-3 flex flex-col ">
-                <div className="shrink-0 h-10  rounded-md font-bold px-3 bg-blue-100  flex text-blue-500 text-md">
+                <div className="shrink-0 h-10  rounded-md mb-1 font-bold px-3 bg-blue-100  flex text-blue-500 text-md">
                     <div className="w-1/11 h-full flex items-center ">
                         <p>no</p>
                     </div>
@@ -72,7 +74,7 @@ function Home({ user }) {
                         <p>active</p>
                     </div>
                 </div>
-                <div className="flex-1 min-h-0 font-mono flex flex-col  py-1 overflow-y-auto scrollbar-none">
+                <div className="flex-1 min-h-0 font-mono flex flex-col overflow-y-auto scrollbar-none">
                     {
                         [...surveys].reverse().map((survey, index) =>
                         (
@@ -93,7 +95,11 @@ function Home({ user }) {
             </div>
 
             {
-                addSurvey && <AddSurvey setAddSurvey={setAddSurvey} surveys={surveys} user={user} getAllSurveys={getAllSurveys} />
+                addSurvey && <AddSurvey setAddSurvey={setAddSurvey} surveys={surveys} user={user?.fullName} getAllSurveys={getAllSurveys} />
+            }
+
+            {
+                updateProfile && <UpdateProfile user={user} setUpdateProfile={setUpdateProfile} />
             }
         </section>
     )
