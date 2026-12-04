@@ -79,9 +79,9 @@ function DetailsRow({ no, surveyId, name, userId, createTime, endTime, isActive 
                 </div>
                 <div className="w-1/11 h-full flex items-center justify-center">
                     {isActive ? 
-                        <p className="text-green-400 bg-green-50  border shadow-green-10 border-green-400 rounded-md text-sm px-4">true</p>
+                        <p className="text-green-500 bg-green-50  border shadow-green-10 border-green-400 rounded-md text-sm px-4">true</p>
                     : 
-                        <p className="text-red-400 bg-red-50  border shadow-green-10 border-red-400 rounded-md text-sm px-4">false</p>
+                        <p className="text-red-500 bg-red-50  border shadow-green-10 border-red-400 rounded-md text-sm px-4">false</p>
                     }
                 </div>
             </div>
