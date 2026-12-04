@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import DetailsRow from "./subComponents/DetailsRow"
 import AddSurvey from "./subComponents/AddSurvey";
-import UpdateProfile from "./subComponents/UpdateProfile";
+import UpdateProfile from "./subComponents/UserProfile";
 
 function Home({ user }) {
     const [surveys, setSurveys] = useState([]);
