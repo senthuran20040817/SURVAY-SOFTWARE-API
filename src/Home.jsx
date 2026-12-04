@@ -86,6 +86,8 @@ function Home({ user, setIsUser }) {
                                 createTime={survey.createdOn}
                                 endTime={survey.endDate}
                                 isActive={survey.isActive} 
+                                desc={survey.surveyDescription}
+                                currentUserId={user.userId}
                             />
                         )
                         )
