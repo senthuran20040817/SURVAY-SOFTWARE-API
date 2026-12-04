@@ -24,7 +24,7 @@ function UserProfile({ user, setUpdateProfile, setIsUser }) {
                                 <p className="font-bold text-4xl text-blue-800">{user.fullName}</p> */}
                                 <p className="font-bold text-4xl text-green-800">{user.fullName}</p>
                                 <p className="font-bold text-green-600 text-lg">{user.emailId}</p>
-                                <div>               
+                                <div>
                                     <p className="font-medium text-sm text-green-600 font-mono">userId -- {user.userId}</p>
                                     <p className="font-medium text-sm text-green-600 font-mono">mobile -- {user.mobileNo}763782052</p>
                                 </div>
@@ -36,9 +36,15 @@ function UserProfile({ user, setUpdateProfile, setIsUser }) {
                     </div>
                 </div>
             </div>
-            <div className={`${!updatePage ? "hidden" : "block"} fixed inset-0 z-100 bg-black/60 flex justify-center items-center`}>
-                <UpdateProfile user={user} setUpdatePage={setUpdatePage} setIsUser={setIsUser}/>
-            </div>
+            {
+                updatePage && (
+                    <div className={`fixed inset-0 z-100 bg-black/60 flex justify-center items-center`}>
+                        <UpdateProfile user={user} setUpdatePage={setUpdatePage} setIsUser={setIsUser} />
+                    </div>
+                )
+            }
+
+
 
         </div>
     )
