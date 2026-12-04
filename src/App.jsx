@@ -10,7 +10,7 @@ function App() {
   return (
     <>
       {authenticate === true ? (
-        isUser===null ? <Login setAuthenticate={setAuthenticate} setIsUser={setIsUser} /> : <Home user={isUser} />
+        isUser===null ? <Login setAuthenticate={setAuthenticate} setIsUser={setIsUser} /> : <Home user={isUser} setIsUser={setIsUser} />
       ) : (
         <Register setAuthenticate={setAuthenticate} />
       )}

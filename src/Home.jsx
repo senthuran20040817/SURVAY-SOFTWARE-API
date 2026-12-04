@@ -3,7 +3,7 @@ import DetailsRow from "./subComponents/DetailsRow"
 import AddSurvey from "./subComponents/AddSurvey";
 import UpdateProfile from "./subComponents/UserProfile";
 
-function Home({ user }) {
+function Home({ user, setIsUser }) {
     const [surveys, setSurveys] = useState([]);
     const [addSurvey, setAddSurvey] = useState(false);
     const [updateProfile, setUpdateProfile] = useState(false);
@@ -99,7 +99,7 @@ function Home({ user }) {
             }
 
             {
-                updateProfile && <UpdateProfile user={user} setUpdateProfile={setUpdateProfile} />
+                updateProfile && <UpdateProfile user={user} setUpdateProfile={setUpdateProfile} setIsUser={setIsUser} />
             }
         </section>
     )

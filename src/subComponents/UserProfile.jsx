@@ -1,9 +1,9 @@
 import { useState } from "react";
 import UpdateProfile from "./UpdateProfile";
 
-function UserProfile({ user, setUpdateProfile }) {
+function UserProfile({ user, setUpdateProfile, setIsUser }) {
     const [updatePage, setUpdatePage] = useState(false);
-
+    console.log(user);
     return (
         <div className="fixed inset-0 bg-black/50 z-50 flex justify-center items-center">
             <div className={` flex bg-white w-6/10 h-8/12 rounded-md p-4 flex-col`}>
@@ -37,7 +37,7 @@ function UserProfile({ user, setUpdateProfile }) {
                 </div>
             </div>
             <div className={`${!updatePage ? "hidden" : "block"} fixed inset-0 z-100 bg-black/60 flex justify-center items-center`}>
-                <UpdateProfile user={user} setUpdatePage={setUpdatePage}/>
+                <UpdateProfile user={user} setUpdatePage={setUpdatePage} setIsUser={setIsUser}/>
             </div>
 
         </div>

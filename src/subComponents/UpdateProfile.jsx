@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-function UpdateProfile({ user, setUpdatePage }) {
+function UpdateProfile({ user, setUpdatePage, setIsUser }) {
     const userEmail = user.emailId;
     const userPassword = user.password;
     const userFullName = user.fullName;
@@ -12,31 +12,35 @@ function UpdateProfile({ user, setUpdatePage }) {
     const [mobileNo, setMobileNo] = useState(userMobileNo);
 
     async function updateUser() {
-        console.log(user.userId);
         if (userEmail !== email || userPassword !== password || userFullName !== fullName || userMobileNo !== mobileNo) {
+            const res = await fetch(`https://api.freeprojectapi.com/api/Survey/getUserById?id=${user.userId}`);
+            const fullUser = await res.json();
+            
             const response = await fetch(
-                "https://api.freeprojectapi.com/api/Survey/updateUser",
+                `https://api.freeprojectapi.com/api/Survey/updateUser?id=${user.userId}`,
                 {
                     method: "PUT",
                     headers: {
                         "Content-Type": "application/json"
                     },
                     body: JSON.stringify({
-                        userId: user.userId,
+                        ...fullUser,
                         emailId: email,
                         password: password,
                         fullName: fullName,
-                        mobileNo: mobileNo,
-                        createdDate: user.createdDate ?? "2026-11-28T20:01:34.033",
-                        projectName: user.projectName ?? "Survey",
-                        extraId: user.extraId ?? user.userId,
+                        mobileNo: mobileNo
                     })
                 }
             );
 
-            const result = await response.text();
-            console.log(response.status);
-            console.log(result);
+            if (response.ok) {
+                console.log("update success");
+
+                const res = await fetch(`https://api.freeprojectapi.com/api/Survey/getUserById?id=${user.userId}`);
+                const fullUser = await res.json();
+
+                setIsUser(fullUser);
+            }
         }
 
     }
