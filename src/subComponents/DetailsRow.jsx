@@ -127,7 +127,7 @@ function DetailsRow({ no, surveyId, name, userId, createTime, endTime, isActive,
                                 <p className="h-10 font-bold text-green-700">{createTime.slice(0, -4).replace("T", " ")}</p>
                             </div>
                             <div className="grow justify-end flex flex-col">
-                                <button onClick={attemptSurvey} className="w-full mt-1 bg-orange-700 px-6 py-2 rounded-md font-medium text-orange-50 active:bg-orange-800 hover:bg-orange-700 cursor-pointer">Attempt Survey</button>
+                                <button onClick={attemptSurvey} className="w-full mt-1 bg-orange-700 px-6 py-2 rounded-md font-medium text-orange-50 active:bg-orange-900 hover:bg-orange-800 cursor-pointer">Attempt Survey</button>
                                 
                             </div>
 

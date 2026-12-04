@@ -37,7 +37,6 @@ function Home({ user, setIsUser }) {
                     <p className="font-medium text-md text-blue-950">{user?.fullName}</p>
                     <button onClick={() => setUpdateProfile(true)}  className="hover:bg-blue-600 active:bg-blue-700 bg-blue-500 cursor-pointer rounded-4xl h-12 w-12 object-cover overflow-hidden">
                         <p className="flex items-center justify-center  text-white object-cover h-full w-full font-bold text-xl pb-1">{user?.fullName.slice(0,1).toUpperCase()}</p>
-                        {/* <img className="w-full h-full object-cover" src="src\assets\profile-img.png" alt="" /> */}
                     </button>
                 </div>
             </div>
