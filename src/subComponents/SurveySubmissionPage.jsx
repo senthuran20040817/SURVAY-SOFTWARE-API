@@ -56,9 +56,10 @@ function SurveySubmissionPage({ surveyId, mainQuestionArray, name, setSurveyPage
                     })
                 })
 
-                const data = await response.text();
+                const data = await response.json();
 
                 if(response.ok){
+                    console.log(selectedQuestionOptionObjectArray);
                     setSurveyPage(false);
                     alert(data.data);
                 }

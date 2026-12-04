@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import QuestionAnswers from "./QuestionAnswers";
 import SurveySubmissionPage from "./SurveySubmissionPage";
+import Statistics from "./Statistics";
 
 function DetailsRow({ no, surveyId, name, userId, createTime, endTime, isActive, desc, currentUserId }) {
     const [detailsPanel, setDetailsPanel] = useState(false);
@@ -8,8 +9,7 @@ function DetailsRow({ no, surveyId, name, userId, createTime, endTime, isActive,
     const [mainQuestionArray, setMainQuestionArray] = useState([]);
     const [questionNo, setQuestionNo] = useState(1);
     const [surveyPage, setSurveyPage] = useState(false);
-
-
+    
     useEffect(() => {
         async function getUserName() {
             try {
@@ -63,10 +63,9 @@ function DetailsRow({ no, surveyId, name, userId, createTime, endTime, isActive,
         setSurveyPage(true);
     }
 
-
     return (
         <>
-            <div onClick={onClickSurveyRow} className={`hover:bg-blue-200 active:bg-blue-300 cursor-pointer shrink-0 h-10 font-mono px-3 flex text-blue-500 text-md w-full ${no % 2 === 1 ? "bg-blue-50" : "bg-blue-100"}`}>
+            <div onClick={onClickSurveyRow} className={`text-sm hover:bg-blue-200 active:bg-blue-300 cursor-pointer shrink-0 h-10 font-mono px-3 flex text-blue-500 text-md w-full ${no % 2 === 1 ? "bg-blue-50" : "bg-blue-100"}`}>
                 <div className="w-1/11 h-full flex items-center ">
                     <p>{no}</p>
                 </div>
@@ -93,7 +92,7 @@ function DetailsRow({ no, surveyId, name, userId, createTime, endTime, isActive,
                     }
                 </div>
             </div>
-            <div className={`${detailsPanel ? "block" : "hidden"} font-sans fixed bg-black/50 font- z-500 inset-0 flex items-center justify-center`}>
+            <div className={`${detailsPanel ? "block" : "hidden"} font-sans fixed bg-black/50 font- z-250 inset-0 flex items-center justify-center`}>
 
                 <div className="h-11/12 w-11/12 bg-white rounded-md p-4 flex flex-col gap-2">
                     <div className="flex justify-between">
@@ -127,8 +126,9 @@ function DetailsRow({ no, surveyId, name, userId, createTime, endTime, isActive,
                                 <p className="h-10 text-blue-500">:</p>
                                 <p className="h-10 font-bold text-green-700">{createTime.slice(0, -4).replace("T", " ")}</p>
                             </div>
-                            <div className="grow items-end flex">
-                                <button onClick={attemptSurvey} className="w-full mt-1 bg-green-700 px-6 py-2 rounded-md font-medium text-green-50 active:bg-green-800 hover:bg-green-700 cursor-pointer">Attempt Survey</button>
+                            <div className="grow justify-end flex flex-col">
+                                <button onClick={attemptSurvey} className="w-full mt-1 bg-orange-700 px-6 py-2 rounded-md font-medium text-orange-50 active:bg-orange-800 hover:bg-orange-700 cursor-pointer">Attempt Survey</button>
+                                
                             </div>
 
                         </div>
@@ -138,11 +138,11 @@ function DetailsRow({ no, surveyId, name, userId, createTime, endTime, isActive,
                                 <div className="bg-blue-100 h-full rounded-md border border-blue-500 p-5 flex flex-col justify-between">
                                     <div className="flex flex-col gap-5">
                                         {
-                                            mainQuestionArray.length > 0 && (<QuestionAnswers questionNo={questionNo} questionObj={mainQuestionArray[questionNo - 1]} />)
+                                            mainQuestionArray.length > 0 && (<QuestionAnswers questionNo={questionNo} questionObj={mainQuestionArray[questionNo - 1]} surveyId={surveyId} />)
                                         }
                                     </div>
                                     <div className="h-10 mb-2">
-                                        <div className="flex justify-between gap-5 text-blue-400 ">
+                                        <div className="flex justify-between gap-5 text-blue-400">
                                             <button onClick={() => questionNo > 1 && setQuestionNo(questionNo - 1)} className="shrink-0 bg-white size-10 flex items-center justify-center rounded-3xl cursor-pointer hover:bg-blue-50 active:bg-blue-100  active:text-white "><i class="fa-solid fa-angle-left"></i></button>
                                             <button onClick={() => questionNo < mainQuestionArray.length && setQuestionNo(questionNo + 1)} className="shrink-0 bg-white size-10 flex items-center justify-center rounded-3xl cursor-pointer hover:bg-blue-50 active:bg-blue-100  active:text-white"><i class="fa-solid fa-angle-right"></i></button>
                                         </div>
@@ -164,6 +164,7 @@ function DetailsRow({ no, surveyId, name, userId, createTime, endTime, isActive,
                     </div>
                 )
             }
+            
 
         </>
 

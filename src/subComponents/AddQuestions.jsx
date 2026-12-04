@@ -14,60 +14,61 @@ function AddQuestion({ surveyId, setQuestionPage }) {
     }
 
     async function addQuestion() {
-        try {
-            const response1 = await fetch("https://api.freeprojectapi.com/api/Survey/AddQuestion", {
-                method: "POST",
-                headers: {
-                    "Accept": "application/json, text/plain, */*",
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    "questionId": 0,
-                    "surveyId": surveyId,
-                    "questionText": question,
-                    "displayOrder": questionCount + 1
-                })
-            })
-
-            if (!response1.ok) {
-                console.log("question not saved");
-                return;
-            }
-
-            setQuestion("");
-            
-
-            const data = await response1.json();
-            const questionId = data.data.questionId;
-
-            for (let i = 0; i < optionArray.length; i++) {
-                const response2 = await fetch("https://api.freeprojectapi.com/api/Survey/AddOption", {
+        if(question !== "" && optionArray.length > 1){
+            try {
+                const response1 = await fetch("https://api.freeprojectapi.com/api/Survey/AddQuestion", {
                     method: "POST",
                     headers: {
                         "Accept": "application/json, text/plain, */*",
                         "Content-Type": "application/json"
                     },
                     body: JSON.stringify({
-                        "optionId": 0,
-                        "questionId": questionId,
-                        "optionText": optionArray[i],
-                        "displayOrder": i + 1
+                        "questionId": 0,
+                        "surveyId": surveyId,
+                        "questionText": question,
+                        "displayOrder": questionCount + 1
                     })
                 })
 
-                if(!response2.ok) {
-                    console.log("Option not saved: "+optionArray[i]);
+                if (!response1.ok) {
+                    console.log("question not saved");
                     return;
-                }else{
-                    console.log("opt saved "+i);
                 }
-            }
-            setOptionArray([]);
-        } catch (err) {
-            console.error(err);
-        }
 
-        setQuestionCount(questionCount + 1);
+                setQuestion("");
+                
+
+                const data = await response1.json();
+                const questionId = data.data.questionId;
+
+                for (let i = 0; i < optionArray.length; i++) {
+                    const response2 = await fetch("https://api.freeprojectapi.com/api/Survey/AddOption", {
+                        method: "POST",
+                        headers: {
+                            "Accept": "application/json, text/plain, */*",
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            "optionId": 0,
+                            "questionId": questionId,
+                            "optionText": optionArray[i],
+                            "displayOrder": i + 1
+                        })
+                    })
+
+                    if(!response2.ok) {
+                        console.log("Option not saved: "+optionArray[i]);
+                        return;
+                    }else{
+                        console.log("opt saved "+i);
+                    }
+                }
+                setOptionArray([]);
+            } catch (err) {
+                console.error(err);
+            }
+            setQuestionCount(questionCount + 1);
+        }
     }
 
     return (
