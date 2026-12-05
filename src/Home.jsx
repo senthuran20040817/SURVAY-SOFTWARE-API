@@ -8,6 +8,9 @@ function Home({ user, setIsUser }) {
     const [addSurvey, setAddSurvey] = useState(false);
     const [updateProfile, setUpdateProfile] = useState(false);
 
+    const [searchText, setSearchText] = useState("");
+    const filteredSurveyArray = surveys.filter((survey) => survey.surveyTitle.toLowerCase().includes(searchText.toLowerCase()));
+
     async function getAllSurveys() {
         try {
             const response = await fetch("https://api.freeprojectapi.com/api/Survey/GetAllSurveys", {
@@ -42,7 +45,7 @@ function Home({ user, setIsUser }) {
             </div>
             <div className="shrink-0  h-15 flex justify-between items-center px-3 ">
                 <div className="h-2/3 w-1/2 border border-blue-200 rounded-4xl flex items-center px-3">
-                    <input type="text" className="w-full h-full outline-none flex items-center p-3 pb-3.5 text-lg text-blue-800" />
+                    <input placeholder="filter surveys by searching the survey name" onChange={(e) => setSearchText(e.target.value)} type="text" className="w-full h-full outline-none flex items-center p-3 pb-3.5 text-lg text-blue-800" />
                     <button className="cursor-pointer"><i class="fa-solid fa-magnifying-glass text-blue-500"></i></button>
                 </div>
                 <div onClick={() => setAddSurvey(true)} className="h-2/3 border border-blue-200 select-none active:bg-blue-300 group active:text-blue-50 hover:shadow cursor-pointer bg-blue-50 w-30  rounded-4xl flex items-center justify-center pb-2">
@@ -75,7 +78,7 @@ function Home({ user, setIsUser }) {
                 </div>
                 <div className="flex-1 min-h-0 font-mono flex flex-col overflow-y-auto scrollbar-none">
                     {
-                        [...surveys].reverse().map((survey, index) =>
+                        [...filteredSurveyArray].reverse().map((survey, index) =>
                         (
                             <DetailsRow
                                 no={String(surveys.length - index).padStart(2,"0")}
