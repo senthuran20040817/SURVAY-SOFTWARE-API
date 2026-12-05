@@ -11,7 +11,7 @@ function QuestionAnswers({ questionNo, questionObj, surveyId }) {
 
     return (
         <>
-            <p className="font-bold text-blue-600 text-xl">{String(questionNo).padStart(2, "0")}. {questionObj.questionObj.questionText} <span onClick={seeStatistics} className="bg-red-50 text-red-500 rounded-sm py-1 border border-red-400 text-sm font-medium px-2 hover:text-white hover:bg-red-500 cursor-pointer"><i class="fa-solid fa-chart-simple"></i> see statstics</span> </p>
+            <p className="font-bold text-blue-600 text-xl">{String(questionNo).padStart(2, "0")}. {questionObj.questionObj.questionText} <span onClick={seeStatistics} className="whitespace-nowrap bg-red-50 text-red-500 rounded-sm py-1 border border-red-400 text-sm font-medium px-2 hover:text-white hover:bg-red-500 cursor-pointer"><i class="fa-solid fa-chart-simple"></i> see statstics</span> </p>
             <div className="flex flex-col items-start gap-4 h-50">
                 {
                     optionArray.map((opt) => (

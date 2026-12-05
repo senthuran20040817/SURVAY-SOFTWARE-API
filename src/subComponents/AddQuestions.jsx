@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 function AddQuestion({ surveyId, setQuestionPage }) {
     const [questionCount, setQuestionCount] = useState(0);
@@ -6,6 +6,18 @@ function AddQuestion({ surveyId, setQuestionPage }) {
     const [optionArray, setOptionArray] = useState([]);
     const [option, setOption] = useState("");
 
+    useEffect(() => {
+        async function getQuestionCount() {
+            const response = await fetch(`https://api.freeprojectapi.com/api/Survey/GetQuestionsBySurveyId/${surveyId}`);
+            const data = await response.json();
+            console.log(data.data.length);
+            setQuestionCount(data.data.length);
+        }
+        getQuestionCount();
+    }, [surveyId])
+    
+    
+    
     function addThisOption() {
         if (option) {
             setOptionArray([...optionArray, option]);
@@ -72,7 +84,7 @@ function AddQuestion({ surveyId, setQuestionPage }) {
     }
 
     return (
-        <div className="fixed inset-0 bg-black/50 w-full h-full z-50 flex justify-center items-center">
+        <div className="fixed inset-0 bg-black/50 w-full h-full z-1000 flex justify-center items-center font-sans">
             <div className="w-3/4 h-3/4 bg-white rounded-md p-4 flex flex-col gap-2">
                 <div className="flex justify-between">
                     <p className="text-lg font-bold text-blue-500">Add Questions to the Survey</p>

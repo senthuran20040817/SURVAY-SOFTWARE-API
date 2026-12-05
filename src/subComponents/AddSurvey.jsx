@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
 import AddQuestions from "./AddQuestions";
 
-function AddSurvey({ setAddSurvey, surveys, user, setSurveys }) {
+function AddSurvey({ setAddSurvey, surveys, user, getAllSurveys, setSurveys}) {
     const [surveyName, setSurveyName] = useState("");
     const [surveyDesc, setSurveyDesc] = useState("");
     const [endDateTime, setEndDateTime] = useState("");
     const [errorMsg, setErrorMsg] = useState("");
-    const [questionPage, setQuestionPage] = useState(false);  
+
+    const [questionPage, setQuestionPage] = useState(false);
+     
     const [addSurveyTempClose, setAddSurveyTempClose] = useState(false);  
     const [surveyId, setSurveyId] = useState(0);
 
@@ -52,6 +54,8 @@ function AddSurvey({ setAddSurvey, surveys, user, setSurveys }) {
                 body: JSON.stringify(detailsObj)
             })
 
+            const data = await response.json();
+
             if (!response.ok) {
                 console.log(detailsObj);
                 console.log(surveys);
@@ -61,10 +65,8 @@ function AddSurvey({ setAddSurvey, surveys, user, setSurveys }) {
                 setErrorMsg("");
                 setQuestionPage(true);
                 setAddSurveyTempClose(true);
-                setSurveys([...surveys, detailsObj]);
+                getAllSurveys();
             }
-
-            const data = await response.json();
             setSurveyId(data.data.surveyId);
 
         } catch (error) {

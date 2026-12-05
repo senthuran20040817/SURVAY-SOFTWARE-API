@@ -1,14 +1,16 @@
 import { useEffect, useState } from "react"
 import QuestionAnswers from "./QuestionAnswers";
 import SurveySubmissionPage from "./SurveySubmissionPage";
-import Statistics from "./Statistics";
+import AddQuestions from "./AddQuestions";
 
-function DetailsRow({ no, surveyId, name, userId, createTime, endTime, isActive, desc, currentUserId }) {
+function DetailsRow({ no, surveyId, name, userId, createTime, endTime, isActive, desc, currentUserId}) {
     const [detailsPanel, setDetailsPanel] = useState(false);
     const [userName, setUserName] = useState("");
     const [mainQuestionArray, setMainQuestionArray] = useState([]);
     const [questionNo, setQuestionNo] = useState(1);
     const [surveyPage, setSurveyPage] = useState(false);
+
+    const [questionPage, setQuestionPage] = useState(false);
     
     useEffect(() => {
         async function getUserName() {
@@ -61,6 +63,10 @@ function DetailsRow({ no, surveyId, name, userId, createTime, endTime, isActive,
     function attemptSurvey() {
         setDetailsPanel(false);
         setSurveyPage(true);
+    }
+
+    function addQuestions() {
+        setQuestionPage(true);
     }
 
     return (
@@ -127,8 +133,8 @@ function DetailsRow({ no, surveyId, name, userId, createTime, endTime, isActive,
                                 <p className="h-10 font-bold text-green-700">{createTime.slice(0, -4).replace("T", " ")}</p>
                             </div>
                             <div className="grow justify-end flex flex-col">
+                                <button onClick={addQuestions} className="w-full mt-1 bg-green-700 px-6 py-2 rounded-md font-medium text-green-50 active:bg-green-900 hover:bg-green-800 cursor-pointer">Add More Questions</button>
                                 <button onClick={attemptSurvey} className="w-full mt-1 bg-orange-700 px-6 py-2 rounded-md font-medium text-orange-50 active:bg-orange-900 hover:bg-orange-800 cursor-pointer">Attempt Survey</button>
-                                
                             </div>
 
                         </div>
@@ -162,6 +168,11 @@ function DetailsRow({ no, surveyId, name, userId, createTime, endTime, isActive,
                     <div className="fixed inset-0 bg-black/50 flex justify-center items-center">
                         <SurveySubmissionPage surveyId={surveyId} mainQuestionArray={mainQuestionArray} name={name} setSurveyPage={setSurveyPage} userId={currentUserId} />
                     </div>
+                )
+            }
+            {
+                questionPage && (
+                    <AddQuestions surveyId={surveyId} setQuestionPage={setQuestionPage} />
                 )
             }
             

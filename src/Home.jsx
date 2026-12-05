@@ -96,7 +96,7 @@ function Home({ user, setIsUser }) {
             </div>
 
             {
-                addSurvey && <AddSurvey setAddSurvey={setAddSurvey} surveys={surveys} user={user} getAllSurveys={getAllSurveys} setSurveys={setSurveys} />
+                addSurvey && <AddSurvey setAddSurvey={setAddSurvey} surveys={surveys} user={user} getAllSurveys={getAllSurveys} setSurveys={setSurveys}/>
             }
 
             {
